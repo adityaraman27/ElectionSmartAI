@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smart Election Assistant</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div id="progress-bar"></div>
+    <div class="app-container">
+        <!-- Sidebar / Navigation -->
+        <nav class="sidebar">
+            <div class="logo">
+                <h2 data-i18n="appTitle">ElectionSmart AI</h2>
+            </div>
+            <ul class="nav-links">
+                <li class="active" data-view="home" data-i18n="navHome">Home</li>
+                <li data-view="guide" data-i18n="navGuide">Process Guide</li>
+                <li data-view="eligibility" data-i18n="navEligibility">Eligibility Check</li>
+                <li data-view="timeline" data-i18n="navTimeline">Timeline</li>
+                <li data-view="map" data-i18n="navMap">Find Polling Place</li>
+                <li data-view="chat" data-i18n="navChat">AI Assistant</li>
+                <li data-view="checklist" data-i18n="navChecklist">Document Checklist</li>
+            </ul>
+        </nav>
+
+        <!-- Main Content Area -->
+        <main class="main-content">
+            <!-- Top Bar for Settings -->
+            <div class="top-bar" style="display: flex; justify-content: flex-end; gap: 1rem; margin-bottom: 1rem;">
+                <select id="user-mode-select">
+                    <option value="general" data-i18n="modeGeneral">General Citizen</option>
+                    <option value="first-time" data-i18n="modeFirst">First-Time Voter</option>
+                    <option value="student" data-i18n="modeStudent">Student</option>
+                    <option value="senior" data-i18n="modeSenior">Senior Citizen</option>
+                </select>
+                <select id="language-select">
+                    <option value="en">English</option>
+                    <option value="hi">Hindi</option>
+                </select>
+                <button id="btn-contrast" class="btn-secondary" data-i18n="btnContrast">Toggle Contrast</button>
+            </div>
+
+            <!-- Home View -->
+            <section id="view-home" class="view active-view">
+                <header>
+                    <div class="hero-image-container">
+                        <img src="images/hero.png" alt="Smart Election Graphic">
+                    </div>
+                    <h1 data-i18n="homeTitle">Welcome to Your Smart Election Assistant</h1>
+                    <p data-i18n="homeDesc">Empowering citizens with clear, accessible election information.</p>
+                </header>
+                <div class="dashboard-cards">
+                    <div class="card" onclick="app.navigate('guide')">
+                        <img src="images/vote.png" alt="Vote Icon" class="card-icon">
+                        <h3 data-i18n="cardGuideTitle">How to Vote</h3>
+                        <p data-i18n="cardGuideDesc">Step-by-step guide to the voting process.</p>
+                    </div>
+                    <div class="card" onclick="app.navigate('eligibility')">
+                        <img src="images/eligibility.png" alt="Eligibility Icon" class="card-icon">
+                        <h3 data-i18n="cardEligTitle">Am I Eligible?</h3>
+                        <p data-i18n="cardEligDesc">Check your voting eligibility instantly.</p>
+                    </div>
+                    <div class="card" onclick="app.navigate('map')">
+                        <img src="images/map.png" alt="Map Icon" class="card-icon">
+                        <h3 data-i18n="cardMapTitle">Polling Places</h3>
+                        <p data-i18n="cardMapDesc">Find voting booths near your city.</p>
+                    </div>
+                    <div class="card" onclick="app.navigate('chat')">
+                        <h3 data-i18n="cardChatTitle">Ask the AI</h3>
+                        <p data-i18n="cardChatDesc">Have questions? Chat with our smart assistant.</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Guide View -->
+            <section id="view-guide" class="view hidden">
+                <header>
+                    <h1 data-i18n="guideHeader">Election Process Guide</h1>
+                </header>
+                <div id="guide-container"></div>
+            </section>
+
+            <!-- Eligibility View -->
+            <section id="view-eligibility" class="view hidden">
+                <header>
+                    <h1 data-i18n="eligHeader">Eligibility Checker</h1>
+                </header>
+                <div class="form-container">
+                    <form id="eligibility-form">
+                        <div class="form-group">
+                            <label data-i18n="lblAge">Age</label>
+                            <input type="number" id="age-input" required>
+                        </div>
+                        <div class="form-group">
+                            <label data-i18n="lblCitizenship">Citizenship</label>
+                            <select id="citizenship-input" required>
+                                <option value="citizen" data-i18n="optCitizen">Citizen</option>
+                                <option value="non-citizen" data-i18n="optNonCitizen">Non-Citizen</option>
+                            </select>
+                        </div>
+                        <button type="submit" class="btn-primary" data-i18n="btnCheckStatus">Check Status</button>
+                    </form>
+                    <div id="eligibility-result" class="result-box hidden"></div>
+                </div>
+            </section>
+
+            <!-- Timeline View -->
+            <section id="view-timeline" class="view hidden">
+                <header>
+                    <h1 data-i18n="timelineHeader">Election Timeline</h1>
+                </header>
+                <div id="timeline-container"></div>
+            </section>
+
+            <!-- Map View -->
+            <section id="view-map" class="view hidden">
+                <header>
+                    <h1 data-i18n="mapHeader">Find Polling Places</h1>
+                    <p data-i18n="mapDesc">Enter your city to find nearby voting booths.</p>
+                </header>
+                <div class="form-container" style="margin-bottom: 2rem; max-width: 100%;">
+                    <div style="display: flex; gap: 1rem;">
+                        <input type="text" id="city-input" placeholder="Enter city name..." data-i18n-placeholder="mapInputPlaceholder">
+                        <button id="search-map-btn" class="btn-primary" style="width: auto;" data-i18n="btnSearchMap">Search</button>
+                    </div>
+                </div>
+                <div id="map-container" style="width: 100%; height: 500px; border-radius: 16px; overflow: hidden; border: 1px solid var(--border-color); background-color: var(--card-bg);">
+                    <!-- Map iframe will be injected here -->
+                    <div style="display: flex; align-items: center; justify-content: center; height: 100%; color: var(--text-secondary);" data-i18n="mapEmptyState">
+                        Search for a city to load the map.
+                    </div>
+                </div>
+            </section>
+
+            <!-- Chat View -->
+            <section id="view-chat" class="view hidden">
+                <header>
+                    <h1 data-i18n="chatHeader">AI Assistant</h1>
+                </header>
+                <div class="chat-container">
+                    <div id="chat-messages" class="chat-messages">
+                        <div class="message ai-message" data-i18n="chatGreeting">Hello! I am your Smart Election Assistant. How can I help you today?</div>
+                    </div>
+                    <div class="chat-input-area">
+                        <input type="text" id="chat-input" placeholder="Type your question here..." data-i18n-placeholder="chatPlaceholder">
+                        <button id="send-chat" class="btn-primary" data-i18n="btnSend">Send</button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Checklist View -->
+            <section id="view-checklist" class="view hidden">
+                <header>
+                    <h1 data-i18n="checkHeader">Document Checklist Generator</h1>
+                    <p data-i18n="checkDesc">Based on your profile, here is what you need to bring.</p>
+                </header>
+                <div class="form-container" style="margin-bottom: 2rem;">
+                    <button id="generate-checklist" class="btn-primary" data-i18n="btnGenChecklist">Generate My Checklist</button>
+                </div>
+                <div id="checklist-container" class="dashboard-cards"></div>
+            </section>
+        </main>
+    </div>
+
+    <!-- Canvas Confetti Library -->
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+    <script type="module" src="js/app.js"></script>
+</body>
+</html>
